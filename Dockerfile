@@ -1,6 +1,6 @@
 # Static PWA, served by unprivileged nginx (port 8080). No PHP, no database: see CLAUDE.md "Abweichungen".
 # --- Stage 1: self-hosted fonts from npm ---
-FROM node:22-alpine AS fonts
+FROM node:26-alpine AS fonts
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund

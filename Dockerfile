@@ -5,7 +5,9 @@ ARG GIT_SHA=unknown
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx public/ /usr/share/nginx/html/
+USER root
 RUN echo "${GIT_SHA}" > /usr/share/nginx/html/VERSION_HASH
+USER nginx
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/up || exit 1

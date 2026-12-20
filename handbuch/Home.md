@@ -9,6 +9,8 @@ Ein einfaches Sudoku ohne Werbung und ohne Einstellungen.
 3. Eine falsche Zahl bekommt ein rotes Feld mit weißer Ziffer. Mit **Löschen** wird das gewählte Feld wieder leer.
 4. Wenn alles richtig ist, erscheint „Geschafft! Das Rätsel ist gelöst.“ Mit **Neues Spiel** beginnt ein neues Rätsel.
 
+Eine richtige Zahl wird mit einem kurzen, leisen Klang bestätigt, ein gelöstes Rätsel mit einem kleinen Tusch. Auf dem iPhone ist nichts zu hören, solange der Stummschalter an der Seite auf lautlos steht.
+
 **Neues Spiel** oben rechts fragt immer erst nach. Die vorgegebenen Zahlen (schwarz, fett) lassen sich nicht auswählen und nicht ändern. Eigene Zahlen sind blau. Das Spiel merkt sich den Stand, auch wenn die Seite geschlossen wird.
 
 Mit Tastatur: Pfeiltasten wählen ein Feld, 1–9 trägt ein, Entf oder Rücktaste löscht.

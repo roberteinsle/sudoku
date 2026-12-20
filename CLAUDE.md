@@ -20,7 +20,8 @@ Das ist die wichtigste Produktregel. Nicht hinzufügen, auch nicht als Option:
 
 - Notizen / Bleistiftmarkierungen
 - Schwierigkeitsstufen oder andere Einstellungen
-- Ton, Timer, Punkte, Statistiken, Werbung, Konten
+- Timer, Punkte, Statistiken, Werbung, Konten
+- Ein Schalter für den Ton (gewünscht ist Ton ohne Einstellung)
 
 Jede Einstellung ist etwas, das sich versehentlich verstellen lässt. Erlaubt sind nur: Feld wählen, Zahl setzen, Löschen, Neues Spiel (mit Rückfrage).
 
@@ -39,6 +40,7 @@ npm ci && npm start         # ohne Docker: Schriften kopieren, statischer Server
 - Falsche Eingaben: rote Fläche (`--error`) mit weißer Zahl (Wunsch der Spielerin). Falsch und gewählt: bleibt rot, Auswahl als schwarzer Ring plus gelber Innenring. Vergleich mit der Lösung, nicht mit Regelkonflikten.
 - Design „Vela“: Farben als CSS-Variablen in `index.html` (`--page`, `--ink`, `--user`, `--selected` …). Keine weiteren Farben, Schatten oder Animationen außer 150 ms Einblenden der Meldungen. Nur das gewählte Feld wird markiert, keine Zeilen-/Spalten-/Zahlen-Hervorhebung.
 - Schriften Plus Jakarta Sans und Inter selbst gehostet über `@fontsource/*` (npm). `npm run fonts` kopiert sie nach `public/fonts/` (nicht eingecheckt); das Dockerfile macht das in einer eigenen Stufe. Keine Anfragen an fremde Server.
+- Ton (Wunsch der Spielerin): richtige Zahl = kurzer, leiser Zweiklang; gelöstes Rätsel = kleiner Tusch. Per Web Audio im Browser erzeugt, keine Audiodateien, funktioniert offline. Falsche Zahl: kein Ton.
 - Bedienung auch per Tastatur (Pfeile, 1–9, Entf/Backspace); jedes Feld hat ein `aria-label`.
 - Nach Änderungen in `public/` die Konstante `VERSION` in `sw.js` erhöhen.
 

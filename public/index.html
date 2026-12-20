@@ -250,13 +250,47 @@ dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 
 function startNew() { S = makeGame(); sel = -1; save(); draw(); $('live').textContent = 'Neues Spiel.'; }
 
+// ---------- Sound (Web Audio, generated in the browser: works offline, no files) ----------
+let actx = null;
+function audio() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { actx = null; }
+  return actx;
+}
+// One soft bell-like note: sine plus a quiet octave, quick attack, gentle fade.
+function note(freq, start, len, vol) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + start;
+  const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  g.connect(a.destination);
+  for (const [mult, level] of [[1, 1], [2, 0.25]]) {
+    const o = a.createOscillator(), og = a.createGain();
+    o.type = 'sine'; o.frequency.value = freq * mult; og.gain.value = level;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + len + 0.05);
+  }
+}
+// Correct number: short rising two-note chime.
+function playRight() { note(784, 0, 0.35, 0.18); note(1047, 0.09, 0.5, 0.16); }
+// Puzzle solved: friendly fanfare (rising arpeggio, then a held major chord).
+function playWin() {
+  [523, 659, 784].forEach((f, k) => note(f, k * 0.13, 0.35, 0.18));
+  [523, 659, 784, 1047].forEach(f => note(f, 0.42, 1.4, 0.12));
+}
+
 // ---------- Input ----------
 function put(n) {
   if (sel < 0) { toast('Bitte zuerst ein Feld antippen.'); return; }
   if (S.given[sel]) return;
+  const before = S.cur[sel];
   S.cur[sel] = n; save(); draw();
   $('live').textContent = label(sel);
-  if (solved()) setTimeout(() => ask('<strong>Geschafft!</strong>Das Rätsel ist gelöst.', [['Neues Spiel', 'filled', startNew]]), 250);
+  if (solved()) { playWin(); setTimeout(() => ask('<strong>Geschafft!</strong>Das Rätsel ist gelöst.', [['Neues Spiel', 'filled', startNew]]), 250); }
+  else if (n && n !== before && n === S.sol[sel]) playRight();
 }
 document.querySelectorAll('#keys button').forEach(b => b.addEventListener('click', () => put(+b.dataset.n)));
 $('new').addEventListener('click', () => ask('Neues Spiel beginnen? Das aktuelle Spiel geht dabei verloren.',

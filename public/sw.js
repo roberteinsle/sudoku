@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION when any file in public/ changes.
-const VERSION = 'sudoku-v5';
+const VERSION = 'sudoku-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/plus-jakarta-sans-latin-500-normal.woff2', 'fonts/plus-jakarta-sans-latin-700-normal.woff2',
   'fonts/plus-jakarta-sans-latin-800-normal.woff2', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-700-normal.woff2'];

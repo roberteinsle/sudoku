@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#fff"/><rect x="96" y="96" width="320" height="320" rx="10" fill="none" stroke="#2441b8" stroke-width="20"/><path d="M202.7 96v320M309.3 96v320M96 202.7h320M96 309.3h320" stroke="#2441b8" stroke-width="12"/><path d="M131.6 96v320M167.1 96v320M238.2 96v320M273.8 96v320M344.9 96v320M380.4 96v320M96 131.6h320M96 167.1h320M96 238.2h320M96 273.8h320M96 344.9h320M96 380.4h320" stroke="#2441b8" stroke-width="3" opacity=".45"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a bald head with a Sudoku grid on its scalp. Fits the maskable safe zone. -->
+  <defs><clipPath id="scalp"><ellipse cx="256" cy="268" rx="132" ry="150"/></clipPath></defs>
+  <rect width="512" height="512" fill="#2441b8"/>
+  <circle cx="126" cy="300" r="34" fill="#f2c49b" stroke="#171717" stroke-width="8"/>
+  <circle cx="386" cy="300" r="34" fill="#f2c49b" stroke="#171717" stroke-width="8"/>
+  <ellipse cx="256" cy="268" rx="132" ry="150" fill="#f2c49b"/>
+  <g clip-path="url(#scalp)">
+    <rect x="298" y="160" width="50" height="46" fill="#ffc83d"/>
+    <g stroke="#171717" stroke-width="7" fill="none">
+      <path d="M198 100v170M248 100v170M298 100v170M348 100v170"/>
+      <path d="M120 160h272M120 206h272M120 252h272"/>
+    </g>
+    <text x="223" y="243" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#171717">5</text>
+    <text x="273" y="197" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#2441b8">3</text>
+  </g>
+  <ellipse cx="200" cy="168" rx="34" ry="16" transform="rotate(-30 200 168)" fill="#fff" opacity=".85"/>
+  <ellipse cx="256" cy="268" rx="132" ry="150" fill="none" stroke="#171717" stroke-width="8"/>
+  <circle cx="215" cy="318" r="12" fill="#171717"/>
+  <circle cx="297" cy="318" r="12" fill="#171717"/>
+  <path d="M206 358q50 42 100 0" fill="none" stroke="#171717" stroke-width="9" stroke-linecap="round"/>
+</svg>

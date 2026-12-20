@@ -36,7 +36,7 @@ npm ci && npm start         # ohne Docker: Schriften kopieren, statischer Server
 - Alles steckt in `public/`: `index.html` (HTML, CSS und JavaScript in einer Datei), `sw.js` (Offline-Cache), `manifest.webmanifest`, Icons.
 - Rätsel werden im Browser erzeugt: volles Gitter per Backtracking, dann Zahlen entfernen, solange das Rätsel nur mit „Singles“ (einzige Kandidaten) lösbar bleibt. Nach jedem Entfernen zusätzlich Lösungszähler (genau eine Lösung). 38–42 Vorgaben.
 - Spielstand in `localStorage` unter dem Schlüssel `sudoku-v1`. Schlüssel nicht umbenennen, sonst ist ein laufendes Spiel weg; bei Formatänderung alten Stand umwandeln.
-- Falsche Eingaben werden rot markiert (Vergleich mit der Lösung, nicht mit Regelkonflikten).
+- Falsche Eingaben: rote Fläche (`--error`) mit weißer Zahl (Wunsch der Spielerin). Falsch und gewählt: bleibt rot, Auswahl als schwarzer Ring plus gelber Innenring. Vergleich mit der Lösung, nicht mit Regelkonflikten.
 - Design „Vela“: Farben als CSS-Variablen in `index.html` (`--page`, `--ink`, `--user`, `--selected` …). Keine weiteren Farben, Schatten oder Animationen außer 150 ms Einblenden der Meldungen. Nur das gewählte Feld wird markiert, keine Zeilen-/Spalten-/Zahlen-Hervorhebung.
 - Schriften Plus Jakarta Sans und Inter selbst gehostet über `@fontsource/*` (npm). `npm run fonts` kopiert sie nach `public/fonts/` (nicht eingecheckt); das Dockerfile macht das in einer eigenen Stufe. Keine Anfragen an fremde Server.
 - Bedienung auch per Tastatur (Pfeile, 1–9, Entf/Backspace); jedes Feld hat ein `aria-label`.

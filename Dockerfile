@@ -1,5 +1,5 @@
 # Static PWA, served by unprivileged nginx (port 8080). No PHP, no database: see CLAUDE.md "Abweichungen".
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:mainline-alpine
 
 ARG GIT_SHA=unknown
 

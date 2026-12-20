@@ -6,6 +6,8 @@ ARG GIT_SHA=unknown
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx public/ /usr/share/nginx/html/
 USER root
+# Pull in Alpine security fixes that are newer than the base image (Trivy gate).
+RUN apk upgrade --no-cache
 RUN echo "${GIT_SHA}" > /usr/share/nginx/html/VERSION_HASH
 USER nginx
 

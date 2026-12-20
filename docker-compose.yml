@@ -1,0 +1,6 @@
+# Lokal ansehen: docker compose up --build → http://localhost:8080
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"

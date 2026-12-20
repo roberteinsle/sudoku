@@ -1,0 +1,47 @@
+@docs/STANDARDS.md
+
+# Sudoku
+
+Ein Sudoku als statische Web-App (PWA) für ältere Menschen: große Felder, große Zahlen, hoher Kontrast, immer ein leichtes Rätsel. Bedienung: Feld antippen, dann unten eine Zahl.
+
+Die gemeinsamen Standards oben gelten, soweit sie auf eine statische Seite zutreffen. Hier steht nur, was dazukommt oder bewusst abweicht.
+
+## Projekt
+
+- Sichtbarkeit: öffentlich
+- Sprache der Oberfläche: Deutsch
+- Erreichbarkeit: öffentlich, kein Admin-Bereich, keine Anmeldung
+- Deploy: automatisch per Webhook (`AUTO_DEPLOY=true`)
+- Queue und Scheduler: keine
+
+## Bewusst nicht enthalten
+
+Das ist die wichtigste Produktregel. Nicht hinzufügen, auch nicht als Option:
+
+- Notizen / Bleistiftmarkierungen
+- Schwierigkeitsstufen oder andere Einstellungen
+- Ton, Timer, Punkte, Statistiken, Werbung, Konten
+
+Jede Einstellung ist etwas, das sich versehentlich verstellen lässt. Erlaubt sind nur: Feld wählen, Zahl setzen, Löschen, Neues Spiel (mit Rückfrage).
+
+## Befehle
+
+```bash
+docker compose up --build              # App unter http://localhost:8080
+python3 -m http.server -d public 8080  # ohne Docker
+```
+
+## Architektur
+
+- Alles steckt in `public/`: `index.html` (HTML, CSS und JavaScript in einer Datei), `sw.js` (Offline-Cache), `manifest.webmanifest`, Icons.
+- Rätsel werden im Browser erzeugt: volles Gitter per Backtracking, dann Zahlen entfernen, solange das Rätsel nur mit „Singles“ (einzige Kandidaten) lösbar bleibt. Das garantiert eindeutige, leichte Rätsel. 38 Vorgaben.
+- Spielstand in `localStorage` unter dem Schlüssel `sudoku-v1`. Schlüssel nicht umbenennen, sonst ist ein laufendes Spiel weg; bei Formatänderung alten Stand umwandeln.
+- Falsche Eingaben werden rot markiert (Vergleich mit der Lösung).
+- Nach Änderungen in `public/` die Konstante `VERSION` in `sw.js` erhöhen.
+
+## Abweichungen von den Standards
+
+- Kein Laravel, kein PHP, keine PostgreSQL: eine statische Seite braucht keinen Server-Code. Das Image ist `nginx-unprivileged`.
+- Keine Pest-, Pint- oder Larastan-Schritte in der CI; stattdessen ein Smoke-Test des Images. Gitleaks, Trivy und Dependabot (Docker, Actions) bleiben.
+- Kein Devcontainer: zum Entwickeln reicht ein Browser und ein statischer Server.
+- Inline-Skript und -Styles, daher `'unsafe-inline'` in der CSP; es gibt keine Benutzereingaben, die ins HTML gelangen.

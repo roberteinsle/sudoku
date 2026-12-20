@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sudoku</title>
+<meta name="claude:search" content="Ein einfaches Sudoku-Spiel mit großen Feldern und großen, kontrastreichen Zahlen. Man tippt auf ein Feld und dann unten auf eine Zahl. Immer ein leichtes Rätsel, ohne Notizen, ohne Einstellungen, ohne Werbung.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sudoku">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--line:#000;--thin:#8a8a8a;--sel:#ffe14d;--same:#fff3a8;--zone:#eef3fb;--mine:#0b4fc4;--bad:#d00000}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}
+#board{--s:min(calc(100vw - 16px),calc(100vh - 290px),640px);width:var(--s);height:var(--s);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);border:4px solid var(--line);flex:none}
+.c{display:flex;align-items:center;justify-content:center;font-size:calc(var(--s) / 9 * .68);line-height:1;font-weight:500;color:var(--mine);border-right:1px solid var(--thin);border-bottom:1px solid var(--thin);cursor:pointer}
+.c.g{color:var(--ink);font-weight:800}
+.c.bad{color:var(--bad);background:#ffe0e0}
+.c.z{background:var(--zone)}
+.c.same{background:var(--same)}
+.c.sel{background:var(--sel)}
+.c:nth-child(9n){border-right:0}
+.c:nth-child(9n+3),.c:nth-child(9n+6){border-right:3px solid var(--line)}
+.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid var(--line)}
+.c:nth-child(n+73){border-bottom:0}
+#pad{width:min(100%,640px);display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+#pad button{grid-column:span 2}
+#pad button[data-n="6"]{grid-column:2/span 2}
+#bar{width:min(100%,640px);display:flex;gap:20px}
+#bar button{flex:1;height:min(64px,9vh);font-size:22px;font-weight:700}
+button{font:inherit;border:3px solid #000;border-radius:12px;background:#fff;color:#000;cursor:pointer}
+button:active{background:#ddd}
+button:focus-visible{outline:4px solid var(--mine);outline-offset:2px}
+#pad button{height:min(76px,11vh);font-size:min(46px,7.5vh);font-weight:700}
+#new{font-weight:600;border-width:2px;border-color:#666;color:#333}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#dlg.open{display:flex}
+#box{background:#fff;border-radius:18px;padding:28px 22px;width:min(100%,420px);text-align:center}
+#box p{font-size:28px;font-weight:700;margin:0 0 24px;line-height:1.25}
+#box div{display:flex;gap:14px}
+#box button{flex:1;height:70px;font-size:26px;font-weight:700}
+#box .yes{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <div id="board" role="grid" aria-label="Sudoku-Spielfeld"></div>
+  <div id="pad">
+    <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button>
+    <button data-n="6">6</button><button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+  </div>
+  <div id="bar"><button id="del">Löschen</button><button id="new">Neues Spiel</button></div>
+</main>
+<div id="dlg"><div id="box"><p id="msg"></p><div id="btns"></div></div></div>
+<script>
+{
+const KEY='sudoku-v1';
+const $=i=>document.getElementById(i);
+const R=i=>Math.floor(i/9),C=i=>i%9,B=i=>Math.floor(R(i)/3)*3+Math.floor(C(i)/3);
+const peers=[...Array(81)].map((_,i)=>[...Array(81).keys()].filter(j=>j!==i&&(R(j)===R(i)||C(j)===C(i)||B(j)===B(i))));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function fill(g,i=0){
+  if(i===81)return true;
+  for(const n of shuffle([1,2,3,4,5,6,7,8,9])){
+    if(peers[i].every(j=>g[j]!==n)){g[i]=n;if(fill(g,i+1))return true}
+  }
+  g[i]=0;return false;
+}
+// Only "singles" logic: guarantees an easy, uniquely solvable puzzle.
+function easySolvable(p){
+  const g=p.slice();
+  for(;;){
+    let moved=false,empty=0;
+    for(let i=0;i<81;i++){
+      if(g[i])continue;empty++;
+      const c=[1,2,3,4,5,6,7,8,9].filter(n=>peers[i].every(j=>g[j]!==n));
+      if(c.length===1){g[i]=c[0];moved=true}
+    }
+    if(!empty)return true;
+    for(const unit of units){
+      for(let n=1;n<=9;n++){
+        if(unit.some(i=>g[i]===n))continue;
+        const spots=unit.filter(i=>!g[i]&&peers[i].every(j=>g[j]!==n));
+        if(spots.length===1){g[spots[0]]=n;moved=true}
+      }
+    }
+    if(!moved)return false;
+  }
+}
+const units=[];
+for(let k=0;k<9;k++){units.push([...Array(81).keys()].filter(i=>R(i)===k),[...Array(81).keys()].filter(i=>C(i)===k),[...Array(81).keys()].filter(i=>B(i)===k))}
+
+function makeGame(){
+  const sol=Array(81).fill(0);fill(sol);
+  const p=sol.slice();let givens=81;
+  for(const i of shuffle([...Array(81).keys()])){
+    if(givens<=38)break;
+    const v=p[i];p[i]=0;
+    if(easySolvable(p))givens--;else p[i]=v;
+  }
+  return{sol,given:p.map(v=>v>0),cur:p.slice(),sel:-1};
+}
+
+let S;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.sol&&d.cur)S=d}catch(e){}
+if(!S)S=makeGame();
+
+const board=$('board');
+board.innerHTML=Array(81).fill('<div class="c" role="gridcell"></div>').join('');
+const cells=[...board.children];
+cells.forEach((el,i)=>el.addEventListener('click',()=>{S.sel=i;draw()}));
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function draw(){
+  const s=S.sel,sv=s>=0?S.cur[s]:0;
+  cells.forEach((el,i)=>{
+    const v=S.cur[i];
+    el.textContent=v||'';
+    el.className='c'+(S.given[i]?' g':'')
+      +(!S.given[i]&&v&&v!==S.sol[i]?' bad':'')
+      +(i===s?' sel':(sv&&v===sv?' same':(s>=0&&(R(i)===R(s)||C(i)===C(s)||B(i)===B(s))?' z':'')));
+  });
+  save();
+}
+function put(n){
+  const s=S.sel;
+  if(s<0||S.given[s])return;
+  S.cur[s]=n;draw();
+  if(S.cur.every((v,i)=>v===S.sol[i]))setTimeout(()=>ask('Geschafft!<br>Sehr gut gemacht.',[['Neues Spiel',startNew,'yes']]),300);
+}
+document.querySelectorAll('#pad button').forEach(b=>b.addEventListener('click',()=>put(+b.dataset.n)));
+$('del').addEventListener('click',()=>put(0));
+
+function ask(text,btns){
+  $('msg').innerHTML=text;
+  $('btns').innerHTML='';
+  btns.forEach(([label,fn,cls])=>{const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=()=>{$('dlg').classList.remove('open');fn&&fn()};$('btns').appendChild(b)});
+  $('dlg').classList.add('open');
+}
+function startNew(){S=makeGame();draw()}
+$('new').addEventListener('click',()=>{
+  if(S.cur.every((v,i)=>v===S.sol[i]))return startNew();
+  ask('Neues Spiel anfangen?<br>Das jetzige Spiel geht verloren.',[['Nein',null],['Ja',startNew,'yes']]);
+});
+draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

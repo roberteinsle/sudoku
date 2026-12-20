@@ -1,0 +1,111 @@
+# .github/workflows/build.yml
+# Secret scan, image build, Trivy scan, push to GHCR, optional Coolify deploy. See docs/STANDARDS.md → CI.
+# No PHP/test jobs: this app is a static page (see CLAUDE.md "Abweichungen").
+name: Build & Push
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'   # weekly: fresh base image and new vulnerability data
+  workflow_dispatch:
+    inputs:
+      no_cache:
+        description: 'Ohne Cache bauen (Sicherheits-Update)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    needs: [secrets]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-,format=short
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - id: sha
+        run: echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Build and check locally first, then push
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          pull: true
+          no-cache: ${{ inputs.no_cache == true }}
+          build-args: |
+            GIT_SHA=${{ steps.sha.outputs.short }}
+          tags: local/app:check
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8080:8080 local/app:check
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/up && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/ | grep -q '<title>Sudoku</title>'
+          curl -fsS http://127.0.0.1:8080/sw.js > /dev/null
+          curl -fsS http://127.0.0.1:8080/manifest.webmanifest > /dev/null
+          docker rm -f app
+
+      - name: Image-Scan (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: local/app:check
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+
+      - uses: docker/build-push-action@v6
+        if: github.event_name != 'pull_request'
+        with:
+          context: .
+          push: true
+          build-args: |
+            GIT_SHA=${{ steps.sha.outputs.short }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+
+      # Trigger Coolify after a successful push (repo variable AUTO_DEPLOY=true,
+      # secrets COOLIFY_WEBHOOK and COOLIFY_TOKEN).
+      - name: Coolify-Deploy auslösen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AUTO_DEPLOY == 'true'
+        run: |
+          curl -fsS -X POST "${{ secrets.COOLIFY_WEBHOOK }}" \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}"

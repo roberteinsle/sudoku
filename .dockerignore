@@ -1,0 +1,10 @@
+.git
+.github
+.devcontainer
+.claude
+deploy
+docs
+handbuch
+CLAUDE.md
+README.md
+docker-compose.yml

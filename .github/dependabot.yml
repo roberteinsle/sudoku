@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: "docker"          # Dockerfile
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "github-actions"  # Workflows
+    directory: "/"
+    schedule:
+      interval: "weekly"

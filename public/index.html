@@ -105,7 +105,7 @@ button:focus-visible,#board:focus-visible{outline:3px solid var(--user);outline-
     </div>
   </div>
 </div>
-<div id="dlg" aria-hidden="true">
+<div id="dlg" inert>
   <div id="card" role="dialog" aria-modal="true" aria-labelledby="msg">
     <p id="msg"></p>
     <div id="btns" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -223,7 +223,9 @@ function toast(text) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 const dlg = $('dlg');
+let lastFocus = null;
 function ask(html, buttons) {
+  lastFocus = document.activeElement;
   $('msg').innerHTML = html;
   const box = $('btns'); box.innerHTML = '';
   for (const [text, cls, fn] of buttons) {
@@ -232,10 +234,15 @@ function ask(html, buttons) {
     b.addEventListener('click', () => { close(); fn && fn(); });
     box.appendChild(b);
   }
-  dlg.classList.add('open'); dlg.setAttribute('aria-hidden', 'false');
+  dlg.inert = false; dlg.classList.add('open');
   box.firstChild.focus();
 }
-function close() { dlg.classList.remove('open'); dlg.setAttribute('aria-hidden', 'true'); }
+// Move focus out before making the dialog inert, so focus never sits in a hidden element.
+function close() {
+  const back = lastFocus && lastFocus.isConnected && lastFocus !== document.body ? lastFocus : board;
+  back.focus({ preventScroll: true });
+  dlg.classList.remove('open'); dlg.inert = true;
+}
 const isOpen = () => dlg.classList.contains('open');
 dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 

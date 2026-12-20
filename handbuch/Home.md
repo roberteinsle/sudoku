@@ -4,12 +4,14 @@ Ein einfaches Sudoku ohne Werbung und ohne Einstellungen.
 
 ## So wird gespielt
 
-1. Ein leeres Feld antippen. Es wird gelb.
-2. Unten die passende Zahl antippen.
+1. Ein leeres Feld antippen. Es wird gelb mit schwarzem Rahmen.
+2. Unten die passende Zahl antippen. Das Feld bleibt gewählt, eine neue Zahl ersetzt die alte.
 3. Eine falsche Zahl wird rot. Mit **Löschen** wird das gewählte Feld wieder leer.
-4. Wenn alles richtig ist, erscheint „Geschafft!“. Mit **Neues Spiel** beginnt ein neues Rätsel.
+4. Wenn alles richtig ist, erscheint „Geschafft! Das Rätsel ist gelöst.“ Mit **Neues Spiel** beginnt ein neues Rätsel.
 
-Die vorgegebenen Zahlen (schwarz, fett) lassen sich nicht ändern. Eigene Zahlen sind blau. Das Spiel merkt sich den Stand, auch wenn die Seite geschlossen wird.
+**Neues Spiel** oben rechts fragt immer erst nach. Die vorgegebenen Zahlen (schwarz, fett) lassen sich nicht auswählen und nicht ändern. Eigene Zahlen sind blau. Das Spiel merkt sich den Stand, auch wenn die Seite geschlossen wird.
+
+Mit Tastatur: Pfeiltasten wählen ein Feld, 1–9 trägt ein, Entf oder Rücktaste löscht.
 
 ## Auf den Startbildschirm legen
 

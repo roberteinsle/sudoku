@@ -8,7 +8,7 @@ Ein einfaches Sudoku als Web-App (PWA): große Felder, hoher Kontrast, immer ein
 docker compose up --build   # → http://localhost:8080
 ```
 
-Ohne Docker reicht auch `python3 -m http.server -d public 8080`.
+Ohne Docker: `npm ci && npm start` (kopiert die Schriften und startet einen statischen Server auf Port 8080).
 
 Details stehen im Handbuch (`handbuch/`).
 

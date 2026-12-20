@@ -1,0 +1,13 @@
+{
+  "name": "sudoku",
+  "private": true,
+  "description": "Static Sudoku PWA; npm is only used to self-host the fonts.",
+  "scripts": {
+    "fonts": "node scripts/copy-fonts.mjs",
+    "start": "npm run fonts && python3 -m http.server -d public 8080"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/plus-jakarta-sans": "5.3.1"
+  }
+}

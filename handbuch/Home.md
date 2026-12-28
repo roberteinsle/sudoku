@@ -22,6 +22,10 @@ Mit Tastatur: Pfeiltasten wählen ein Feld, 1–9 trägt ein, Entf oder Rücktas
 
 Danach startet Sudoku wie eine App, ohne Adressleiste. Nach dem ersten Öffnen funktioniert es auch ohne Internet.
 
+## Anleitung im Netz
+
+Unter `/anleitung.html` stehen Regeln, Bedienung und häufige Fragen, auch für Suchmaschinen. Die Spielansicht verweist nicht darauf, damit sie schlicht bleibt.
+
 ## Betrieb
 
 - Image: `ghcr.io/<github-account>/sudoku`, gebaut von `.github/workflows/build.yml`.

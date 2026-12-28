@@ -78,7 +78,16 @@ jobs:
         run: |
           docker run -d --name app -p 8080:8080 local/app:check
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/up && break; sleep 1; done
-          curl -fsS http://127.0.0.1:8080/ | grep -q '<title>Sudoku</title>'
+          curl -fsS http://127.0.0.1:8080/ | grep -q '<title>Leichtes Sudoku'
+          curl -fsS http://127.0.0.1:8080/anleitung.html | grep -q '<title>Sudoku für Senioren'
+          # SEO files are real files with the requested host filled in, not the game page
+          for f in robots.txt sitemap.xml llms.txt; do
+            body=$(curl -fsS -H 'Host: app.example.org' "http://127.0.0.1:8080/$f")
+            echo "$body" | grep -q 'https://app.example.org/'
+            if echo "$body" | grep -qE '<html|sudoku.example.com'; then echo "$f is wrong"; exit 1; fi
+          done
+          curl -fsS http://127.0.0.1:8080/vorschau.png > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/gibt-es-nicht)" = 404
           curl -fsS http://127.0.0.1:8080/sw.js > /dev/null
           curl -fsS http://127.0.0.1:8080/manifest.webmanifest > /dev/null
           docker rm -f app

@@ -15,6 +15,8 @@ Eine richtige Zahl wird mit einem kurzen, leisen Klang bestätigt, ein gelöstes
 
 Mit Tastatur: Pfeiltasten wählen ein Feld, 1–9 trägt ein, Entf oder Rücktaste löscht.
 
+Oben links unter dem Titel führt der kleine Link **Datenschutz** zur Datenschutzseite. **Zurück zum Spiel** bringt zum laufenden Rätsel zurück.
+
 ## Auf den Startbildschirm legen
 
 - **iPhone/iPad (Safari):** Teilen-Knopf → „Zum Home-Bildschirm“.
@@ -24,7 +26,7 @@ Danach startet Sudoku wie eine App, ohne Adressleiste. Nach dem ersten Öffnen f
 
 ## Anleitung im Netz
 
-Unter `/anleitung.html` stehen Regeln, Bedienung und häufige Fragen, auch für Suchmaschinen. Die Spielansicht verweist nicht darauf, damit sie schlicht bleibt.
+Unter `/anleitung.html` stehen Regeln, Bedienung und häufige Fragen, auch für Suchmaschinen. Der Link dorthin steht auf der Datenschutzseite. Die Spielansicht verweist nicht darauf, damit sie schlicht bleibt.
 
 ## Betrieb
 

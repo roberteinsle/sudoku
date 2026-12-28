@@ -14,3 +14,4 @@
 
 - [Spiel](https://sudoku.example.com/): Sudoku sofort spielen
 - [Anleitung und häufige Fragen](https://sudoku.example.com/anleitung.html): Regeln, Bedienung, Startbildschirm, Kosten
+- [Datenschutz](https://sudoku.example.com/datenschutz.html): Verantwortlicher, gespeicherte und übertragene Daten

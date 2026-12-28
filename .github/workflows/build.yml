@@ -88,6 +88,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8080/vorschau.png > /dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/gibt-es-nicht)" = 404
+          curl -fsS http://127.0.0.1:8080/datenschutz.html | grep -q '<title>Datenschutz'
           curl -fsS http://127.0.0.1:8080/sw.js > /dev/null
           curl -fsS http://127.0.0.1:8080/manifest.webmanifest > /dev/null
           docker rm -f app

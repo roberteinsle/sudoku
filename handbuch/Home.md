@@ -15,6 +15,8 @@ Eine richtige Zahl wird mit einem kurzen, leisen Klang bestätigt, ein gelöstes
 
 Mit Tastatur: Pfeiltasten wählen ein Feld, 1–9 trägt ein, Entf oder Rücktaste löscht.
 
+Oben links unter dem Titel führt der kleine Link **Datenschutz** zur Datenschutzseite. **Zurück zum Spiel** bringt zum laufenden Rätsel zurück.
+
 ## Auf den Startbildschirm legen
 
 - **iPhone/iPad (Safari):** Teilen-Knopf → „Zum Home-Bildschirm“.

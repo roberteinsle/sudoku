@@ -69,6 +69,9 @@ button:focus-visible,#board:focus-visible{outline:3px solid var(--user);outline-
 #keys button{height:var(--key-h);padding:0;overflow:hidden;background:var(--board);border:1.5px solid var(--cell-line);border-radius:var(--radius-key);
   color:var(--ink);font:700 var(--fs-key)/1 var(--font-digits);font-variant-numeric:tabular-nums}
 #keys button:active{background:var(--page)}
+/* Sits beside the 48 px button, away from the keys, so it takes no height from the board. */
+#privacy{display:block;width:max-content;margin-bottom:-7px;padding:2px 0 4px;color:var(--hint);font:400 14px/18px var(--font-text)}
+#privacy:focus-visible{outline:3px solid var(--user);outline-offset:3px}
 #keys .del{font:700 var(--fs-del)/1 var(--font-text);padding:0 6px}
 
 #toast{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:100%;
@@ -95,7 +98,7 @@ button:focus-visible,#board:focus-visible{outline:3px solid var(--user);outline-
 <body>
 <div id="app">
   <header>
-    <h1>Sudoku</h1>
+    <div><h1>Sudoku</h1><a id="privacy" href="datenschutz.html">Datenschutz</a></div>
     <button id="new" class="outline" type="button">Neues Spiel</button>
   </header>
   <div id="area"><div id="board" role="grid" aria-label="Spielfeld" tabindex="0"></div></div>

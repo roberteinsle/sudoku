@@ -24,6 +24,10 @@ Oben links unter dem Titel führt der kleine Link **Datenschutz** zur Datenschut
 
 Danach startet Sudoku wie eine App, ohne Adressleiste. Nach dem ersten Öffnen funktioniert es auch ohne Internet.
 
+## Anleitung im Netz
+
+Unter `/anleitung.html` stehen Regeln, Bedienung und häufige Fragen, auch für Suchmaschinen. Der Link dorthin steht auf der Datenschutzseite. Die Spielansicht verweist nicht darauf, damit sie schlicht bleibt.
+
 ## Betrieb
 
 - Image: `ghcr.io/<github-account>/sudoku`, gebaut von `.github/workflows/build.yml`.

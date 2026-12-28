@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sudoku</title>
-<meta name="description" content="Ein schlichtes, leichtes Sudoku mit großen Feldern und großen Zahlen.">
+<title>Leichtes Sudoku mit großen Zahlen – kostenlos, ohne Werbung</title>
+<meta name="description" content="Leichtes Sudoku mit großen Feldern und großen Zahlen, gut lesbar auch für ältere Menschen. Kostenlos, ohne Werbung, ohne Anmeldung: öffnen und losspielen.">
+<link rel="canonical" href="https://sudoku.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Sudoku">
+<meta property="og:title" content="Leichtes Sudoku mit großen Zahlen – kostenlos, ohne Werbung">
+<meta property="og:description" content="Leichtes Sudoku mit großen Feldern und großen Zahlen, gut lesbar auch für ältere Menschen. Kostenlos, ohne Werbung, ohne Anmeldung: öffnen und losspielen.">
+<meta property="og:url" content="https://sudoku.example.com/">
+<meta property="og:image" content="https://sudoku.example.com/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sudoku-Spielfeld mit großen Zahlen, daneben der Text: Leichtes Sudoku, große Zahlen, kostenlos, ohne Werbung">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f4f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -94,8 +106,58 @@ button:focus-visible,#board:focus-visible{outline:3px solid var(--user);outline-
 @media (prefers-reduced-motion:reduce){#toast,#dlg{transition:none}}
 .sr{position:fixed;top:0;left:0;margin:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<noscript><style>body{overflow:auto}#app{display:none}</style></noscript>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://sudoku.example.com/#website",
+   "url": "https://sudoku.example.com/",
+   "name": "Sudoku",
+   "inLanguage": "de"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sudoku.example.com/#app",
+   "url": "https://sudoku.example.com/",
+   "name": "Sudoku",
+   "description": "Leichtes Sudoku mit großen Feldern und großen Zahlen, gut lesbar auch für ältere Menschen. Kostenlos, ohne Werbung, ohne Anmeldung: öffnen und losspielen.",
+   "inLanguage": "de",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Benötigt einen aktuellen Browser mit JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "image": "https://sudoku.example.com/vorschau.png",
+   "isPartOf": {
+    "@id": "https://sudoku.example.com/#website"
+   },
+   "featureList": [
+    "Große Felder und Zahlen mit hohem Kontrast",
+    "Immer leichte Rätsel mit genau einer Lösung",
+    "Falsche Zahlen werden sofort rot angezeigt",
+    "Funktioniert nach dem ersten Öffnen ohne Internet"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
+<noscript>
+  <div style="max-width:720px;margin:0 auto;padding:20px;font-size:19px;line-height:1.6">
+    <h2>Leichtes Sudoku mit großen Zahlen</h2>
+    <p>Ein kostenloses Sudoku für den Browser, gemacht für ältere Menschen: große Felder, große Zahlen, hoher Kontrast und immer ein leichtes Rätsel. Ohne Werbung und ohne Anmeldung.</p>
+    <p>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</p>
+    <p><a href="anleitung.html">Anleitung und häufige Fragen</a></p>
+  </div>
+</noscript>
 <div id="app">
   <header>
     <div><h1>Sudoku</h1><a id="privacy" href="datenschutz.html">Datenschutz</a></div>

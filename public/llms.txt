@@ -1,0 +1,17 @@
+# Sudoku
+
+> Kostenloses, leichtes Sudoku im Browser mit großen Feldern, großen Zahlen und hohem Kontrast. Gemacht für ältere Menschen, ohne Werbung und ohne Anmeldung. Sprache: Deutsch.
+
+- Kosten: keine
+- Schwierigkeit: immer leicht, 38 bis 42 von 81 Zahlen sind vorgegeben, jedes Rätsel hat genau eine Lösung und ist ohne Raten lösbar
+- Bedienung: Feld antippen, dann unten eine Zahl antippen; auch mit Tastatur
+- Falsche Zahlen werden sofort rot angezeigt
+- Geräte: Handy, Tablet und Computer mit aktuellem Browser; nach dem ersten Öffnen auch ohne Internet
+- Spielstand: bleibt im Browser auf dem eigenen Gerät
+- Nicht enthalten: Schwierigkeitsstufen, Notizen, Timer, Punkte, Konten
+
+## Seiten
+
+- [Spiel](https://sudoku.example.com/): Sudoku sofort spielen
+- [Anleitung und häufige Fragen](https://sudoku.example.com/anleitung.html): Regeln, Bedienung, Startbildschirm, Kosten
+- [Datenschutz](https://sudoku.example.com/datenschutz.html): Verantwortlicher, gespeicherte und übertragene Daten

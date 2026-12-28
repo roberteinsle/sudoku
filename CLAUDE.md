@@ -34,13 +34,16 @@ npm ci && npm start         # ohne Docker: Schriften kopieren, statischer Server
 
 ## Architektur
 
-- Alles steckt in `public/`: `index.html` (HTML, CSS und JavaScript in einer Datei), `datenschutz.html` (Datenschutzseite, kleiner Link unter dem Titel, damit das Spielfeld nicht kleiner wird), `sw.js` (Offline-Cache), `manifest.webmanifest`, Icons.
+- Alles steckt in `public/`: `index.html` (HTML, CSS und JavaScript in einer Datei), `datenschutz.html` (Datenschutzseite, kleiner Link unter dem Titel, damit das Spielfeld nicht kleiner wird), `anleitung.html` (Regeln und häufige Fragen, von der Datenschutzseite aus verlinkt), `sw.js` (Offline-Cache), `manifest.webmanifest`, Icons.
 - Rätsel werden im Browser erzeugt: volles Gitter per Backtracking, dann Zahlen entfernen, solange das Rätsel nur mit „Singles“ (einzige Kandidaten) lösbar bleibt. Nach jedem Entfernen zusätzlich Lösungszähler (genau eine Lösung). 38–42 Vorgaben.
 - Spielstand in `localStorage` unter dem Schlüssel `sudoku-v1`. Schlüssel nicht umbenennen, sonst ist ein laufendes Spiel weg; bei Formatänderung alten Stand umwandeln.
 - Falsche Eingaben: rote Fläche (`--error`) mit weißer Zahl (Wunsch der Spielerin). Falsch und gewählt: bleibt rot, Auswahl als schwarzer Ring plus gelber Innenring. Vergleich mit der Lösung, nicht mit Regelkonflikten.
 - Design „Vela“: Farben als CSS-Variablen in `index.html` (`--page`, `--ink`, `--user`, `--selected` …). Keine weiteren Farben, Schatten oder Animationen außer 150 ms Einblenden der Meldungen. Nur das gewählte Feld wird markiert, keine Zeilen-/Spalten-/Zahlen-Hervorhebung.
 - Schriften Plus Jakarta Sans und Inter selbst gehostet über `@fontsource/*` (npm). `npm run fonts` kopiert sie nach `public/fonts/` (nicht eingecheckt); das Dockerfile macht das in einer eigenen Stufe. Keine Anfragen an fremde Server.
 - Ton (Wunsch der Spielerin): richtige Zahl = kurzer, leiser Zweiklang; gelöstes Rätsel = kleiner Tusch. Per Web Audio im Browser erzeugt, keine Audiodateien, funktioniert offline. Falsche Zahl: kein Ton.
+- Suchmaschinen und KI-Suche: `robots.txt`, `sitemap.xml`, `llms.txt`, Linkvorschau (`vorschau.png`) und Schema.org. Neue Seiten in Sitemap und `llms.txt` eintragen. Fragen und Antworten in `anleitung.html` stehen doppelt (Text und JSON-LD), immer beide ändern. Nur wahre Angaben.
+- Erklärtext gehört in `anleitung.html`, nicht in die Spielansicht (dort nur im `<noscript>`). Kein versteckter Text für Suchmaschinen.
+- Die echte Domain steht nicht im Repo: `https://sudoku.example.com` ist ein Platzhalter, nginx ersetzt ihn durch den aufgerufenen Host (`sub_filter`). Unbekannte Adressen zeigen das Spiel mit Status 404.
 - Datenschutzseite bei jeder Änderung an gespeicherten Daten, Protokollen oder fremden Diensten nachziehen; keine Speicherfristen nennen, die nicht am Server geprüft sind.
 - Bedienung auch per Tastatur (Pfeile, 1–9, Entf/Backspace); jedes Feld hat ein `aria-label`.
 - Nach Änderungen in `public/` die Konstante `VERSION` in `sw.js` erhöhen.

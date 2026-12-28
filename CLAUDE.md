@@ -51,4 +51,5 @@ npm ci && npm start         # ohne Docker: Schriften kopieren, statischer Server
 - Keine Pest-, Pint- oder Larastan-Schritte in der CI; stattdessen ein Smoke-Test des Images. Gitleaks, Trivy und Dependabot (Docker, Actions) bleiben.
 - npm nur für die Schriften, kein Build-Schritt für den Code.
 - Kein Devcontainer: zum Entwickeln reicht ein Browser und ein statischer Server.
+- Ausnahme von „Keine persönlichen Daten“: `datenschutz.html` verlinkt das Impressum des Betreibers auf seiner Domain (Pflichtangabe zum Verantwortlichen). Name und Anschrift stehen nur dort, nicht im Repo.
 - Inline-Skript und -Styles, daher `'unsafe-inline'` in der CSP; es gibt keine Benutzereingaben, die ins HTML gelangen.
